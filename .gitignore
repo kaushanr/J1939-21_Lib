@@ -1,0 +1,8 @@
+build/
+install/
+tests/build/
+*.o
+*.a
+*.gcno
+*.gcda
+*.gcov
