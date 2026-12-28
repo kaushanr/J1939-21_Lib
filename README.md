@@ -174,3 +174,10 @@ The test suite uses Unity and runs on Linux/WSL:
 Full architecture diagrams, timing comparisons, locking rationale, test setup instructions, and a step-by-step STM32F4 superloop bring-up guide are available in:
 - [docs/J1939-21_DataLink_Presentation.pdf](docs/J1939-21_DataLink_Presentation.pdf)
 - [docs/J1939-21_DataLink_Presentation.odp](docs/J1939-21_DataLink_Presentation.odp)
+
+## License & Disclaimer
+
+- This library is released under the [MIT License](LICENSE).
+- The bundled Unity test framework in `tests/unity/` is licensed under the MIT License (see [tests/unity/LICENSE.txt](tests/unity/LICENSE.txt)).
+- This is an independent implementation of the SAE J1939-21 (DEC2006) Data Link Layer protocol. It is not affiliated with, endorsed by, or certified by SAE International.
+- The software is provided "AS IS", without warranty of any kind and without functional-safety certification (e.g., ISO 26262 or formal MISRA C certification). Users are responsible for validating suitability for their target system.
