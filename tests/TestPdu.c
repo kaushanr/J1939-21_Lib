@@ -278,6 +278,19 @@ static void testRxGlobalSourceAndAckGlobalAddrRejected(void) {
             j1939DlSetAck3(&bus, 0xFFU, J1939DL_GLOBAL_ADDRESS, 0x00EF00U));
 }
 
+static void testLibraryVersionMacrosAndAccessors(void) {
+#if !defined(J1939DL_VERSION) || (J1939DL_VERSION < J1939DL_VERSION_ENCODE(1, 0, 0))
+#error "J1939DL_VERSION preprocessor check failed"
+#endif
+    TEST_ASSERT_EQUAL_UINT32(J1939DL_VERSION, j1939DlGetVersion());
+    TEST_ASSERT_EQUAL_UINT32(
+            J1939DL_VERSION_ENCODE(J1939DL_VERSION_MAJOR,
+                    J1939DL_VERSION_MINOR, J1939DL_VERSION_PATCH),
+            J1939DL_VERSION);
+    TEST_ASSERT_EQUAL_UINT32(2006U, J1939DL_SPEC_YEAR);
+    TEST_ASSERT_EQUAL_STRING(J1939DL_VERSION_STR, j1939DlGetVersionString());
+}
+
 int main(void) {
     UNITY_BEGIN();
     RUN_TEST(testPgnFromHeader);
@@ -290,5 +303,6 @@ int main(void) {
     RUN_TEST(testAckVariantsAndProprietaryA2);
     RUN_TEST(testRxAckAndShortControlFrames);
     RUN_TEST(testRxGlobalSourceAndAckGlobalAddrRejected);
+    RUN_TEST(testLibraryVersionMacrosAndAccessors);
     return UNITY_END();
 }

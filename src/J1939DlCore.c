@@ -28,6 +28,14 @@ void j1939PlatformUnlock(const J1939Dl_Handle_t* handle) {
     (void)handle;
 }
 
+uint32_t j1939DlGetVersion(void) {
+    return (uint32_t)J1939DL_VERSION;
+}
+
+const char* j1939DlGetVersionString(void) {
+    return J1939DL_VERSION_STR;
+}
+
 J1939Dl_Status_t j1939DlInit(J1939Dl_Handle_t* handle,
         const J1939Dl_Config_t* config) {
     if (handle == NULL || config == NULL) {

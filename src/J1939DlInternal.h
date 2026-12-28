@@ -9,7 +9,7 @@
 #define J1939DL_INTERNAL_H
 
 #ifndef J1939DL_INTERNAL_BUILD
-#error "[API_USAGE_ERROR] J1939DlInternal.h is private to the J1939 module. Use J1939Dl.h instead."
+#error "[API_USAGE_ERROR] J1939DlInternal.h is private to the J1939 library. Use J1939Dl.h instead."
 #endif
 
 #include <stddef.h>

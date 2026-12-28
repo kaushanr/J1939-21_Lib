@@ -86,10 +86,10 @@ extern "C" {
  */
 #define J1939DL_HDR_SET(prio, dp, pf, ps, sa) \
         ((((uint32_t)(prio) & J1939DL_HDR_PRIO_MASK) << J1939DL_HDR_PRIO_SHIFT) | \
-        (((uint32_t)(dp)   & J1939DL_HDR_DP_MASK)   << J1939DL_HDR_DP_SHIFT)   | \
-        (((uint32_t)(pf)   & J1939DL_HDR_PF_MASK)   << J1939DL_HDR_PF_SHIFT)   | \
-        (((uint32_t)(ps)   & J1939DL_HDR_PS_MASK)   << J1939DL_HDR_PS_SHIFT)   | \
-        (((uint32_t)(sa)   & J1939DL_HDR_SA_MASK)   << J1939DL_HDR_SA_SHIFT))
+        (((uint32_t)(dp)    & J1939DL_HDR_DP_MASK)   << J1939DL_HDR_DP_SHIFT)   | \
+        (((uint32_t)(pf)    & J1939DL_HDR_PF_MASK)   << J1939DL_HDR_PF_SHIFT)   | \
+        (((uint32_t)(ps)    & J1939DL_HDR_PS_MASK)   << J1939DL_HDR_PS_SHIFT)   | \
+        (((uint32_t)(sa)    & J1939DL_HDR_SA_MASK)   << J1939DL_HDR_SA_SHIFT))
 
 /**
  * @brief Convenience macro to build a @ref J1939Dl_RtsPool_t from a static array.

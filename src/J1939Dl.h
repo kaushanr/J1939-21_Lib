@@ -1,6 +1,7 @@
 /**
  * @file J1939Dl.h
  * @brief Public application interface for the SAE J1939-21 Data Link Layer.
+ * @author kaushanr
  *
  * All mutable state lives inside caller-owned @ref J1939Dl_Handle_t instances,
  * allowing multiple independent CAN buses with zero static/global library state
@@ -43,6 +44,58 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
+
+/**
+ * @defgroup j1939dl_version Library Version
+ * @brief Compile-time semantic versioning macros and runtime version accessors.
+ * @{
+ */
+
+/** @brief Library semantic version major number. */
+#define J1939DL_VERSION_MAJOR 1U
+/** @brief Library semantic version minor number. */
+#define J1939DL_VERSION_MINOR 0U
+/** @brief Library semantic version patch number. */
+#define J1939DL_VERSION_PATCH 0U
+/** @brief SAE J1939-21 specification revision year targeted by this library. */
+#define J1939DL_SPEC_YEAR     2006U
+
+/** @brief Semantic version string. */
+#define J1939DL_VERSION_STR "1.0.0"
+
+/**
+ * @brief Encode a semantic version triplet into a comparable integer.
+ *
+ * Intentionally avoids C type casts so the macro can be used inside @c \#if
+ * preprocessor directives.
+ */
+#define J1939DL_VERSION_ENCODE(maj, min, pat) \
+        (((maj) * 10000U) + ((min) * 100U) + (pat))
+
+/** @brief Packed compile-time library version integer. */
+#define J1939DL_VERSION \
+        J1939DL_VERSION_ENCODE(J1939DL_VERSION_MAJOR, \
+                J1939DL_VERSION_MINOR, \
+                J1939DL_VERSION_PATCH)
+
+/**
+ * @brief Return the packed library version compiled into the binary/archive.
+ *
+ * Compare against @ref J1939DL_VERSION at startup to detect header-versus-archive
+ * mismatches when linking against a prebuilt @c libj1939dl.a.
+ *
+ * @return Packed semantic version value (@ref J1939DL_VERSION).
+ */
+uint32_t j1939DlGetVersion(void);
+
+/**
+ * @brief Return the human-readable version string compiled into the binary/archive.
+ *
+ * @return Null-terminated version string (e.g., @c "1.0.0").
+ */
+const char* j1939DlGetVersionString(void);
+
+/** @} */
 
 /**
  * @defgroup j1939dl_lifecycle Lifecycle & Configuration
